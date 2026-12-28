@@ -12,7 +12,9 @@ secured from the ground up and deployable in minutes.
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
 
-![Vertex Kanban Board](public/image/kanbanPage.jpg)
+![Vertex landing page with the interactive board preview](public/image/vertex-landing.webp)
+
+*The Vertex landing page and its interactive board preview.*
 
 </div>
 
