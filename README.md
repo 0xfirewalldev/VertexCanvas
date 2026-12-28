@@ -6,11 +6,15 @@
 Kanban boards, team collaboration, real-time activity, and file management —  
 secured from the ground up and deployable in minutes.
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?style=flat-square&logo=next.js)](https://nextjs.org)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5.3-black?style=flat-square&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat-square&logo=typescript)](https://typescriptlang.org)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Neon-00E599?style=flat-square&logo=neon)](https://neon.com)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-06B6D4?style=flat-square&logo=tailwindcss)](https://tailwindcss.com)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![CI](https://github.com/0xfirewalldev/VertexCanvas/actions/workflows/ci.yml/badge.svg)](https://github.com/0xfirewalldev/VertexCanvas/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/0xfirewalldev/VertexCanvas/actions/workflows/codeql.yml/badge.svg)](https://github.com/0xfirewalldev/VertexCanvas/actions/workflows/codeql.yml)
+
+**Live demo:** [vertexcanvas.vercel.app](https://vertexcanvas.vercel.app)
 
 ![Vertex landing page with the interactive board preview](public/image/vertex-landing.webp)
 
@@ -75,7 +79,7 @@ Every layer of the stack was designed with two things in mind: **developer exper
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Framework** | Next.js 16.2 (App Router) | Full-stack React with server components, server actions, and edge middleware |
+| **Framework** | Next.js 16.5.3 (App Router) | Full-stack React with server components, server actions, and edge middleware |
 | **Language** | TypeScript 5 | End-to-end type safety across server and client |
 | **Database** | PostgreSQL via Neon | Serverless Postgres with PgBouncer connection pooling |
 | **ORM** | Prisma 7 (`@prisma/adapter-pg`) | Type-safe database client with generated types |
@@ -168,13 +172,13 @@ Task ──< Comment
 ActivityLog (denormalized — no joins needed for activity feed reads)
 ```
 
-**14 models**, 10 migrations, composite indexes on all hot query paths (`projectId`, `assigneeId`, `taskId`, `userId`, `createdAt`).
+**15 models**, 12 migrations, composite indexes on all hot query paths (`projectId`, `assigneeId`, `taskId`, `userId`, `createdAt`).
 
 ---
 
 ## Security Model
 
-Vertex was built security-first. Here is what is enforced at each layer:
+Vertex was built security-first. Here is what is enforced at each layer. See [SECURITY.md](SECURITY.md) for how to report a vulnerability and [docs/threat-model.md](docs/threat-model.md) for the full threat model, including known gaps.
 
 ### Session
 
@@ -303,8 +307,8 @@ vertex/
 │   └── projects.ts               # Workflow stage definitions
 │
 ├── prisma/
-│   ├── schema.prisma             # 14-model PostgreSQL schema
-│   └── migrations/               # 10 sequential migrations
+│   ├── schema.prisma             # 15-model PostgreSQL schema
+│   └── migrations/               # 12 sequential migrations
 │
 ├── proxy.ts                      # Edge route guard (HMAC verify)
 └── next.config.ts                # Security headers + image domains
@@ -323,8 +327,8 @@ vertex/
 ### 1. Clone and install
 
 ```bash
-git clone https://github.com/your-username/vertex.git
-cd vertex
+git clone https://github.com/0xfirewalldev/VertexCanvas.git
+cd VertexCanvas
 npm install
 ```
 
